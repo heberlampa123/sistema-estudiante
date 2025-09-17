@@ -56,24 +56,18 @@ def crear_estudiante():
         'mensaje': 'Estudiante agregado correctamente',
         'estudiante': nuevo_estudiante
     }), 201
-
-# ejecutar la pagina de reqbin.com con:
-# 1. url: http://
-# 2. metodo: POST
-# 3. Body-Formato Json:
-#    {"tarea": "Estudiar python", "Completada":false}
-
+    
 
 #Delete: eliminar un estudiante por id
 @app.route('/estudiantes/<int:estudiante_id>', methods=['DELETE'])
 def eliminar_estudiante(estudiante_id):
-    global estudiantes #indicar que se va a usar la variable global estudiantes
-    estudiantes = [e for e in estudiantes if e['id'] != estudiante_id] #filtrar la lista de estudiantes para eliminar el estudiante con el id especificado
-    return jsonify({'Mensaje': 'Estudiante eliminado correctamente'}) #retornar un mensaje de confirmacion
-
-# ejecutar la pagina de reqbin.com con:
-# 1. url: http://
-# 2. metodo: DELETE
+    global estudiantes  
+    estudiante = next((e for e in estudiantes if e['id'] == estudiante_id), None)
+    if estudiante:
+        estudiantes = [e for e in estudiantes if e['id'] != estudiante_id]
+        return jsonify({'Mensaje': 'Estudiante eliminado correctamente'}), 200
+    else: 
+        return jsonify({'Error': 'Estudiante no encontrado'}), 404
 
 if __name__ == '__main__':
     app.run(debug=True)
